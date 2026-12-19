@@ -145,7 +145,7 @@ public class LevelFileLoader : Singleton<LevelFileLoader>
 			Singleton<PermaGUI>.SP.ErrorPopup(Language.Get("ERROR_NOLEVELFILE", "PERMA") + " " + text);
 			return false;
 		}
-		return ReadLevelFile(textAsset.text, text);
+		return ReadLevelFile(LevelPatches.Apply(Singleton<LevelBatchManager>.SP.currentLevel.levelCode, textAsset.text), text);
 	}
 
 	private bool ReadLevelFile(string data, string fileToLoad)

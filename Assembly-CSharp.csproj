@@ -9,42 +9,55 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
   </PropertyGroup>
-  <PropertyGroup />
-  <ItemGroup />
+  <!--
+    Folder containing the game's DLLs (ActionHenk_Data/Managed).
+    Override on the command line if yours is elsewhere:
+      dotnet build Assembly-CSharp.csproj -c Release -p:HenkManaged="/path/to/Managed"
+  -->
+  <PropertyGroup Condition="'$(HenkManaged)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">
+    <HenkManaged>$(HOME)/.local/share/Steam/steamapps/common/Action Henk/ActionHenk_Data/Managed</HenkManaged>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(HenkManaged)' == ''">
+    <HenkManaged>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed</HenkManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Provides .NET Framework 3.5 reference assemblies; the SDK doesn't ship them on Linux/macOS -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Core" />
     <Reference Include="UnityEngine">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\UnityEngine.dll</HintPath>
+      <HintPath>$(HenkManaged)/UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-UnityScript-firstpass">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\Assembly-UnityScript-firstpass.dll</HintPath>
+      <HintPath>$(HenkManaged)/Assembly-UnityScript-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="uSequencerRuntime">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\uSequencerRuntime.dll</HintPath>
+      <HintPath>$(HenkManaged)/uSequencerRuntime.dll</HintPath>
     </Reference>
     <Reference Include="Photon3Unity3D">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\Photon3Unity3D.dll</HintPath>
+      <HintPath>$(HenkManaged)/Photon3Unity3D.dll</HintPath>
     </Reference>
     <Reference Include="GraphLogger">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\GraphLogger.dll</HintPath>
+      <HintPath>$(HenkManaged)/GraphLogger.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>$(HenkManaged)/Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="yIRC">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\yIRC.dll</HintPath>
+      <HintPath>$(HenkManaged)/yIRC.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\System.Xml.dll</HintPath>
+      <HintPath>$(HenkManaged)/System.Xml.dll</HintPath>
     </Reference>
     <Reference Include="XInputDotNetPure">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\XInputDotNetPure.dll</HintPath>
+      <HintPath>$(HenkManaged)/XInputDotNetPure.dll</HintPath>
     </Reference>
     <Reference Include="SharedRuntime">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\SharedRuntime.dll</HintPath>
+      <HintPath>$(HenkManaged)/SharedRuntime.dll</HintPath>
     </Reference>
     <Reference Include="Rewired_Core">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Action Henk\ActionHenk_Data\Managed\Rewired_Core.dll</HintPath>
+      <HintPath>$(HenkManaged)/Rewired_Core.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

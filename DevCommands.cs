@@ -243,6 +243,8 @@ public class DevCommands : MonoBehaviour
 		text += "\n" + fgmColor + "C+B ghosts: " + (IsFullGameMode() ? "Off" : "On") + "[-]";
 		string cgtColor = IsChallengeGhostTransparent() ? "[00FF00]" : "[FF0000]";
 		text += "\n" + cgtColor + "Challenge transparency: " + (IsChallengeGhostTransparent() ? "On" : "Off") + "[-]";
+		string crsColor = (LevelPatches.GetMode() == LevelPatches.ModeOff) ? "[FF0000]" : "[00FF00]";
+		text += "\n" + crsColor + "CP reset skip: " + LevelPatches.GetModeLabel() + "[-]";
 		fpsLabel.text = text;
 	}
 
@@ -258,6 +260,8 @@ public class DevCommands : MonoBehaviour
 			modText += "[007FFF]2.[-] Challenge and bonus ghosts: " + fgmColor + (IsFullGameMode() ? "Off" : "On") + "[-]\n";
 			string cgtColor = IsChallengeGhostTransparent() ? "[00FF00]" : "[FF0000]";
 			modText += "[007FFF]3.[-] Challenge ghost transparency: " + cgtColor + (IsChallengeGhostTransparent() ? "On" : "Off") + "[-]\n";
+			string crsColor = (LevelPatches.GetMode() == LevelPatches.ModeOff) ? "[FF0000]" : "[00FF00]";
+			modText += "[007FFF]4.[-] Checkpoint reset skip (applies on next level load): " + crsColor + LevelPatches.GetModeLabel() + "[-]\n";
 			label.text = modText;
 			return;
 		}
@@ -328,6 +332,11 @@ public class DevCommands : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.Alpha3))
 			{
 				ToggleChallengeGhostTransparency();
+				UpdateText();
+			}
+			if (Input.GetKeyDown(KeyCode.Alpha4))
+			{
+				LevelPatches.CycleMode();
 				UpdateText();
 			}
 			return;
