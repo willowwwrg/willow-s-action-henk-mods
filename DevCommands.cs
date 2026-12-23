@@ -113,6 +113,10 @@ public class DevCommands : MonoBehaviour
 		fpsLabel = GameObject.Find("fpsLabel").GetComponent<UILabel>();
 		FindGUICam();
 		performanceGroups = Object.FindObjectOfType<PerformanceGroups>();
+		if (GetComponent<GameplayInputDisplay>() == null)
+		{
+			base.gameObject.AddComponent<GameplayInputDisplay>();
+		}
 		UpdateText();
 		label.enabled = false;
 		fpsLabel.enabled = false;
@@ -243,6 +247,8 @@ public class DevCommands : MonoBehaviour
 		text += "\n" + fgmColor + "C+B ghosts: " + (IsFullGameMode() ? "Off" : "On") + "[-]";
 		string cgtColor = IsChallengeGhostTransparent() ? "[00FF00]" : "[FF0000]";
 		text += "\n" + cgtColor + "Challenge transparency: " + (IsChallengeGhostTransparent() ? "On" : "Off") + "[-]";
+		string idColor = GameplayInputDisplay.IsEnabled() ? "[00FF00]" : "[FF0000]";
+		text += "\n" + idColor + "Input display: " + (GameplayInputDisplay.IsEnabled() ? "On" : "Off") + "[-]";
 		string crsColor = LevelPatches.IsEnabled() ? "[00FF00]" : "[FF0000]";
 		text += "\n" + crsColor + "CP reset skip: " + (LevelPatches.IsEnabled() ? "On" : "Off") + "[-]";
 		fpsLabel.text = text;
@@ -260,8 +266,10 @@ public class DevCommands : MonoBehaviour
 			modText += "[007FFF]2.[-] Challenge and bonus ghosts: " + fgmColor + (IsFullGameMode() ? "Off" : "On") + "[-]\n";
 			string cgtColor = IsChallengeGhostTransparent() ? "[00FF00]" : "[FF0000]";
 			modText += "[007FFF]3.[-] Challenge ghost transparency: " + cgtColor + (IsChallengeGhostTransparent() ? "On" : "Off") + "[-]\n";
+			string idColor = GameplayInputDisplay.IsEnabled() ? "[00FF00]" : "[FF0000]";
+			modText += "[007FFF]4.[-] Gameplay input display: " + idColor + (GameplayInputDisplay.IsEnabled() ? "On" : "Off") + "[-]\n";
 			string crsColor = LevelPatches.IsEnabled() ? "[00FF00]" : "[FF0000]";
-			modText += "[007FFF]4.[-] Checkpoint reset skip (applies on next level load): " + crsColor + (LevelPatches.IsEnabled() ? "On" : "Off") + "[-]\n";
+			modText += "[007FFF]5.[-] Checkpoint reset skip (applies on next level load): " + crsColor + (LevelPatches.IsEnabled() ? "On" : "Off") + "[-]\n";
 			label.text = modText;
 			return;
 		}
@@ -335,6 +343,11 @@ public class DevCommands : MonoBehaviour
 				UpdateText();
 			}
 			if (Input.GetKeyDown(KeyCode.Alpha4))
+			{
+				GameplayInputDisplay.Toggle();
+				UpdateText();
+			}
+			if (Input.GetKeyDown(KeyCode.Alpha5))
 			{
 				LevelPatches.Toggle();
 				UpdateText();
