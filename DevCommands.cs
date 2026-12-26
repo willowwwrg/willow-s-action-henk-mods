@@ -251,6 +251,7 @@ public class DevCommands : MonoBehaviour
 		text += "\n" + idColor + "Input display: " + (GameplayInputDisplay.IsEnabled() ? "On" : "Off") + "[-]";
 		string crsColor = LevelPatches.IsEnabled() ? "[00FF00]" : "[FF0000]";
 		text += "\n" + crsColor + "CP reset skip: " + (LevelPatches.IsEnabled() ? "On" : "Off") + "[-]";
+		text += "\n" + (TutorialHints.IsHidden() ? "[00FF00]" : "[FF0000]") + "Hide tutorial hints: " + (TutorialHints.IsHidden() ? "On" : "Off") + "[-]";
 		fpsLabel.text = text;
 	}
 
@@ -270,6 +271,7 @@ public class DevCommands : MonoBehaviour
 			modText += "[007FFF]4.[-] Gameplay input display: " + idColor + (GameplayInputDisplay.IsEnabled() ? "On" : "Off") + "[-]\n";
 			string crsColor = LevelPatches.IsEnabled() ? "[00FF00]" : "[FF0000]";
 			modText += "[007FFF]5.[-] Checkpoint reset skip (applies on next level load): " + crsColor + (LevelPatches.IsEnabled() ? "On" : "Off") + "[-]\n";
+			modText += "[007FFF]6.[-] Hide tutorial hints: " + (TutorialHints.IsHidden() ? "[00FF00]On" : "[FF0000]Off") + "[-]\n";
 			label.text = modText;
 			return;
 		}
@@ -350,6 +352,11 @@ public class DevCommands : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.Alpha5))
 			{
 				LevelPatches.Toggle();
+				UpdateText();
+			}
+			if (Input.GetKeyDown(KeyCode.Alpha6))
+			{
+				TutorialHints.Toggle();
 				UpdateText();
 			}
 			return;
